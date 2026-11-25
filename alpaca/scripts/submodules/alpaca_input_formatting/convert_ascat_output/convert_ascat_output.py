@@ -327,14 +327,14 @@ def main():
     result_df = pd.concat(ci_all, ignore_index=True)
     
     # set expected column names:
-    result_df.rename(columns={
+    result_df = result_df.rename(columns={
         "nAraw_ci_lo": "lower_CI_A",
         "nAraw_ci_hi": "upper_CI_A",
         "nBraw_ci_lo": "lower_CI_B",
         "nBraw_ci_hi": "upper_CI_B",
         "nAraw": "cpnA",
         "nBraw": "cpnB",
-    }, inplace=True)
+    })
     
     result_df['tumour_id'] = args.tumour_id
     result_df['chr'] = result_df['chr'].astype(str).replace("chr", "", regex=False).replace("Chr", "", regex=False).replace("CHR", "", regex=False).replace("X", "23").replace("Y", "24")

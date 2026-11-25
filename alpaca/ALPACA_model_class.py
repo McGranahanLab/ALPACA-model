@@ -1252,5 +1252,5 @@ class Model:
             }
         
         solution.index.name = "clone"
-        solution.reset_index(inplace=True)
+        solution = solution.reset_index()
         self.solution = solution

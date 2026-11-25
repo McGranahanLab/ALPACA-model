@@ -23,9 +23,9 @@ def get_parent_copynumbers(
     )
     output_with_parent_clones = tumour_df.merge(clone_parent_map, on="clone")
     parents_df = tumour_df[["clone", "segment", "pred_CN_A", "pred_CN_B"]].copy()
-    parents_df.rename(columns={"pred_CN_A": "parent_pred_cpnA"}, inplace=True)
-    parents_df.rename(columns={"pred_CN_B": "parent_pred_cpnB"}, inplace=True)
-    parents_df.rename(columns={"clone": "parent"}, inplace=True)
+    parents_df = parents_df.rename(columns={"pred_CN_A": "parent_pred_cpnA"})
+    parents_df = parents_df.rename(columns={"pred_CN_B": "parent_pred_cpnB"})
+    parents_df = parents_df.rename(columns={"clone": "parent"})
     # add diploid clone so that delta for MRCA can also be calcualted
     diploid_frame = pd.DataFrame({
         "parent": ["diploid"] * tumour_df["segment"].nunique(),
@@ -167,9 +167,9 @@ def calculate_wgd_ratios(results_path: str, tree_path: str) -> pd.DataFrame:
     df = df.merge(clone_parent_map, on="clone")
 
     parents_df = df[["clone", "segment", "pred_CN_A", "pred_CN_B"]].copy()
-    parents_df.rename(columns={"pred_CN_A": "parent_pred_cpnA"}, inplace=True)
-    parents_df.rename(columns={"pred_CN_B": "parent_pred_cpnB"}, inplace=True)
-    parents_df.rename(columns={"clone": "parent"}, inplace=True)
+    parents_df = parents_df.rename(columns={"pred_CN_A": "parent_pred_cpnA"})
+    parents_df = parents_df.rename(columns={"pred_CN_B": "parent_pred_cpnB"})
+    parents_df = parents_df.rename(columns={"clone": "parent"})
 
     diploid_frame = pd.DataFrame({
         "parent": ["diploid"] * df["segment"].nunique(),

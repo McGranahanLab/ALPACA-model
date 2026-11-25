@@ -1,6 +1,6 @@
 Conversion report
 =================
-Date: 2026-05-28T15:22:23Z
+Date: 2026-11-25T12:58:31Z
 Script: /Users/piotrpawlik/Documents/GitHub/ALPACA-model/alpaca/scripts/submodules/alpaca_input_formatting/convert_refphase_output/convert_refphase.py
 
 Arguments and values:

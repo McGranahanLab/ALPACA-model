@@ -878,9 +878,8 @@ class SegmentSolution:
             if self.extra_columns:
                 columns_to_drop = [c for c in columns_to_drop if c not in self.extra_columns]
 
-            self.optimal_solution.drop(
+            self.optimal_solution = self.optimal_solution.drop(
                 columns=columns_to_drop,
-                inplace=True,
                 errors="ignore",
             )
             
@@ -1246,9 +1245,8 @@ class SegmentSolution:
             if self.extra_columns:
                 columns_to_drop = [c for c in columns_to_drop if c not in self.extra_columns]
 
-            self.optimal_solution.drop(
+            self.optimal_solution = self.optimal_solution.drop(
                 columns=columns_to_drop,
-                inplace=True,
                 errors="ignore",
             )
 

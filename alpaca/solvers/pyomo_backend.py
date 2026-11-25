@@ -862,5 +862,5 @@ class PyomoBackend(SolverBackend):
         solution["gurobi_gap_D"] = -1
         solution = solution.sort_values("clone").reset_index(drop=True)
         solution.index.name = "index"
-        solution.reset_index(drop=True, inplace=True)
+        solution = solution.reset_index(drop=True)
         return solution

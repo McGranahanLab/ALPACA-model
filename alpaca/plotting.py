@@ -745,9 +745,9 @@ def plot_heatmap_with_tree(
     while len(nodes) > 0:
         node = processed_nodes[-1]
         neighbours = pd.DataFrame(distance_to_nodes[node], index=["val"]).transpose()
-        neighbours.drop(inplace=True, index=processed_nodes)
+        neighbours = neighbours.drop(index=processed_nodes)
         try:
-            neighbours.drop(inplace=True, index=node)
+            neighbours = neighbours.drop(index=node)
         except KeyError:
             pass
         neighbours = (
@@ -1120,9 +1120,9 @@ def plot_cpn_per_clone(
     while len(nodes) > 0:
         node = processed_nodes[-1]
         neighbours = pd.DataFrame(distance_to_nodes[node], index=["val"]).transpose()
-        neighbours.drop(inplace=True, index=processed_nodes)
+        neighbours = neighbours.drop(index=processed_nodes)
         try:
-            neighbours.drop(inplace=True, index=node)
+            neighbours = neighbours.drop(index=node)
         except KeyError:
             pass
         neighbours = (

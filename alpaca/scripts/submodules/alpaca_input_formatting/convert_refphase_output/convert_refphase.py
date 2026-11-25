@@ -376,7 +376,7 @@ else:
             lower=0
         )
         zero_snp_segments["upper_CI_B"] = zero_snp_segments["cn_b"] + CI_half
-        zero_snp_segments.rename(columns={"cn_a": "cpnA", "cn_b": "cpnB"}, inplace=True)
+        zero_snp_segments = zero_snp_segments.rename(columns={"cn_a": "cpnA", "cn_b": "cpnB"})
         confidence_intervals = pd.concat(
             [confidence_intervals, zero_snp_segments], ignore_index=True
         )
@@ -417,7 +417,7 @@ else:
     confidence_intervals = confidence_intervals.sort_values(
         by=["sample", "chr", "start"]
     )
-    confidence_intervals.drop(columns=["chr", "start"], inplace=True)
+    confidence_intervals = confidence_intervals.drop(columns=["chr", "start"])
     if copy_number_tool == "battenberg" and BATTENBERG_RECALIBRATE_CI:
         confidence_intervals = calibrate_battenberg_cns_and_cis(
             confidence_intervals, refphase_segments
@@ -469,7 +469,7 @@ if copy_number_tool != "battenberg_plus" and uncovered_count > 0:
 ci_table = ci_table[ci_table["sample"].isin(conipher_samples)]
 ci_table = get_consensus_segmentation(ci_table)
 alpaca_input = ci_table.copy()
-ci_table.drop(columns=["cn_a", "cn_b", "cpnA", "cpnB", "was_cn_updated"], inplace=True)
+ci_table = ci_table.drop(columns=["cn_a", "cn_b", "cpnA", "cpnB", "was_cn_updated"])
 ci_table.to_csv(f"{output_dir}/ci_table.csv", index=False)
 print(f"{tumour_id} done")
 
